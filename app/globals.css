@@ -1,0 +1,20 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #17191c);
+  --foreground: light-dark(#17191c, #f3f4f5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  padding: 24px;
+}
