@@ -11,7 +11,7 @@ Based on [PRD.md](PRD.md) and [UI.md](UI.md). Stories are numbered in build orde
 | # | Story | Depends on | Status |
 |---|---|---|---|
 | **Stage 1** | **Free version** | | |
-| 1 | Set up the project and open it on localhost | - | Ready for you to try |
+| 1 | Set up the project and open it on localhost | - | Done |
 | 2 | Build the wireframe | 1 | To do |
 | 3 | Choose the free map and place services | - | To do |
 | 4 | See nearby places in a list | 2, 3 | To do |
