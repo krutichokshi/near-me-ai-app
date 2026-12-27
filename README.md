@@ -24,6 +24,7 @@ While the app is running, saved changes appear in the browser without a restart.
 | `app/layout.js` | The frame around every page, including the browser tab title |
 | `app/globals.css` | Colours and styles used everywhere |
 | `tests/` | Automated tests |
+| `scripts/`, `.githooks/` | The check that keeps keys out of commits |
 | `docs/PRD.md` | What we're building and why |
 | `docs/UI.md` | How it looks and behaves |
 | `docs/BACKLOG.md` | Stories, tasks and their status |
@@ -34,4 +35,10 @@ The other files in this folder are settings for Next.js, the tests and the code 
 
 ## Secrets
 
-Keys go in a file called `.env.local`, which Git ignores. There are none yet.
+This repository is public, so keys must never be committed.
+
+- Put keys in a file called `.env.local`. Git ignores it. There are none yet.
+- In code, read them with `process.env.NAME`, and only in code that runs on the server.
+- Never start a secret's name with `NEXT_PUBLIC_`. Next.js sends those values to the browser.
+- A check runs before every commit and stops it if it finds something that looks like a key. `npm install` turns the check on.
+- If a key is ever uploaded, delete it with the company that issued it and create a new one. Removing it from the code isn't enough.

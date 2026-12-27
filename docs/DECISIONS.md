@@ -4,6 +4,7 @@ What we chose, why, and what we turned down. Newest first. To change a decision,
 
 | Date | Decision | Why | Turned down |
 |---|---|---|---|
+| 2026-12-27 | Keep the repository public, with a check that blocks keys before each commit | It's a learning project, and keys must never be uploaded | A private repository |
 | 2026-12-27 | Use Jest for automated tests | Next.js supports it directly, and it works with Node 25 on this Mac | Vitest, which doesn't support Node 25 |
 | 2026-12-27 | Build one story at a time, starting with setup, then a wireframe, then features | Keeps each step small and easy to approve | Setup and layout as one story |
 | 2026-12-26 | Show a tilted 3D map beside a list, with categories on top | It matches the product owner's vision and was approved in a mockup | The waves view, a magazine-style guide, a tile grid and section tabs |
