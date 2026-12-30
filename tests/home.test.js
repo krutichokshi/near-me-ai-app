@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import Home from "@/app/page";
+import { features } from "@/app/features";
 
 const liberty = {
   name: "Liberty Village",
@@ -24,7 +25,7 @@ function setUp({ location, answer }) {
 }
 
 function searchFor(text) {
-  fireEvent.change(screen.getByRole("searchbox"), { target: { value: text } });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Address or area" }), { target: { value: text } });
   fireEvent.click(screen.getByRole("button", { name: "Search near me" }));
 }
 
@@ -89,8 +90,8 @@ test("shows example jobs once the location is known, and not before", async () =
   setUp({ location: allow, answer: liberty });
   expect(screen.queryByText("Hiring near you")).not.toBeInTheDocument();
   expect(await screen.findByRole("heading", { name: "Hiring near you" })).toBeInTheDocument();
-  expect(screen.getByText(/example jobs, not real/)).toBeInTheDocument();
-  expect(screen.getAllByRole("listitem")).toHaveLength(5);
+  expect(screen.getByText(/examples, not real/)).toBeInTheDocument();
+  expect(screen.getAllByRole("listitem")).toHaveLength(3);
 });
 
 test("Search near me with nothing typed uses the current location", async () => {
@@ -99,4 +100,36 @@ test("Search near me with nothing typed uses the current location", async () => 
   navigator.geolocation.getCurrentPosition.mockImplementation(allow);
   fireEvent.click(screen.getByRole("button", { name: "Search near me" }));
   expect(await title("Liberty Village")).toBeInTheDocument();
+});
+
+function lookFor(text) {
+  const box = screen.getByRole("searchbox", { name: "What are you looking for?" });
+  fireEvent.change(box, { target: { value: text } });
+  fireEvent.click(screen.getByRole("button", { name: "Search near me" }));
+}
+
+test.each(features)("the $name button shows its own list", async (feature) => {
+  setUp({ location: allow, answer: liberty });
+  await title("Liberty Village");
+  fireEvent.click(screen.getByRole("button", { name: feature.name }));
+  expect(screen.getByRole("heading", { name: feature.heading })).toBeInTheDocument();
+  expect(screen.getByText(feature.results[0].title)).toBeInTheDocument();
+});
+
+test.each([
+  ["day cares near me", "Daycares near you"],
+  ["Bakery like Brodflour", "Bakeries near you"],
+])("typing %s shows %s and stays in the same area", async (typed, heading) => {
+  setUp({ location: allow, answer: liberty });
+  await title("Liberty Village");
+  lookFor(typed);
+  expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
+  expect(global.fetch).toHaveBeenCalledTimes(1);
+});
+
+test("says what can be searched when it doesn't know the word", async () => {
+  setUp({ location: allow, answer: liberty });
+  await title("Liberty Village");
+  lookFor("dentist");
+  expect(screen.getByRole("status")).toHaveTextContent("jobs, daycares, bakeries");
 });

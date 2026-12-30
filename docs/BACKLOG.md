@@ -34,6 +34,10 @@ Based on [PRD.md](PRD.md) and [UI.md](UI.md). Stories are numbered in build orde
 | **Later** | **Not scheduled yet** | | |
 | 19 | Choose which categories I see | 6 | To do |
 | 20 | Explore my neighbourhood | 4, 8 | To do |
+| 21 | See real jobs near me | 8, 9 | To do |
+| 22 | See real daycares near me | 8, 9 | To do |
+| 23 | See real bakeries near me | 3, 8, 9 | To do |
+| 24 | Find a place like one I love | 23 | To do |
 
 ---
 
@@ -299,6 +303,42 @@ Tried as a button on the landing page mock on 2026-12-30, then moved here to kee
 - [ ] Choosing one shows the five closest places with walking times, and a way to see the rest.
 - [ ] Choosing a place opens it in Google Maps.
 - [ ] If the location is blocked, I can type an address instead.
+
+Stories 21 to 24 were added on 2026-12-30. The landing page mock already has a spot for jobs, daycares and bakeries, with made-up results.
+
+### 21. See real jobs near me
+
+As a newcomer, I want to see who is hiring near me, so that I can work close to home.
+
+- [ ] Real listings around Liberty Village are checked first, to see whether they're local enough to be useful.
+- [ ] Each job shows its title, employer, area and date, and opens the full ad on the job site.
+- [ ] The job service's rules are followed. For Adzuna, the likely choice, that means crediting it and not showing job totals.
+- [ ] The key stays on the server and out of the repository.
+
+### 22. See real daycares near me
+
+As a parent, I want to see licensed daycares near me, so that I know who to call.
+
+- [ ] In Toronto, places come from the city's free daily list of licensed child care centres, closest first.
+- [ ] Each shows its address, phone number and age groups.
+- [ ] The page says that spaces are totals, not openings.
+- [ ] We decide what to show outside Toronto. Ontario has a monthly list to look at first.
+
+### 23. See real bakeries near me
+
+As a newcomer, I want to see bakeries near me, so that I can find good bread.
+
+- [ ] Bakeries come from free map data, closest first, with walking times.
+- [ ] Bakeries that the map data lists as cafes, such as Brodflour, are found too.
+- [ ] Choosing one opens it in Google Maps.
+
+### 24. Find a place like one I love
+
+As a newcomer, I want to search for "a bakery like Brodflour", so that I find somewhere with the same qualities.
+
+- [ ] We first find a source that says what makes a place special, and check its cost and rules.
+- [ ] Each match says why it's similar.
+- [ ] If nothing is similar, the page says so and shows the closest places instead.
 
 ---
 

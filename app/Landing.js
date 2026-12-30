@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Hiring from "./Hiring";
 import { findNeighbourhood, searchAddress } from "./lookup";
+import { features, findFeature } from "./features";
+import Results from "./Results";
 import styles from "./page.module.css";
 
 const ASKING = "Finding your neighbourhood. If your browser asks, allow your location.";
@@ -27,6 +28,8 @@ export default function Landing() {
   const [place, setPlace] = useState(null);
   const [message, setMessage] = useState(ASKING);
   const [choices, setChoices] = useState([]);
+  const [feature, setFeature] = useState(features[0]);
+  const [what, setWhat] = useState("");
   const [text, setText] = useState("");
   // Counts requests, so a slow answer never replaces a newer one.
   const latest = useRef(0);
@@ -70,7 +73,26 @@ export default function Landing() {
     event.preventDefault();
     const query = text.trim();
     setChoices([]);
-    // Nothing typed: use the current location.
+
+    if (what.trim()) {
+      const match = findFeature(what);
+      if (!match) {
+        latest.current++;
+        const names = features.map(({ name }) => name.toLowerCase()).join(", ");
+        setMessage(`We can't search for that yet. For now you can look for: ${names}.`);
+        return;
+      }
+      setFeature(match);
+      setWhat("");
+      // Only the "what" changed, so stay in the area already on screen.
+      if (!query && place) {
+        latest.current++;
+        setMessage("");
+        return;
+      }
+    }
+
+    // No address typed: use the current location.
     if (!query) {
       setMessage(ASKING);
       locate();
@@ -107,6 +129,15 @@ export default function Landing() {
         <form className={styles.search} role="search" onSubmit={search}>
           <input
             type="search"
+            aria-label="What are you looking for?"
+            placeholder="What are you looking for?"
+            autoComplete="off"
+            enterKeyHint="search"
+            value={what}
+            onChange={(event) => setWhat(event.target.value)}
+          />
+          <input
+            type="search"
             aria-label="Address or area"
             placeholder="Address or area"
             autoComplete="street-address"
@@ -133,7 +164,20 @@ export default function Landing() {
           </ul>
         )}
 
-        {place && <Hiring />}
+        <div className={styles.features} role="group" aria-label="What to show">
+          {features.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={option.id === feature.id}
+              onClick={() => setFeature(option)}
+            >
+              {option.name}
+            </button>
+          ))}
+        </div>
+
+        {place && <Results feature={feature} />}
       </div>
 
       <footer className={styles.credit}>

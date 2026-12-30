@@ -37,6 +37,7 @@
 
 .search {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 6px;
   border: 1.5px solid var(--edge);
@@ -49,7 +50,7 @@
 }
 
 .search input {
-  flex: 1;
+  flex: 1 1 260px;
   min-width: 0;
   height: 52px;
   padding: 0 14px;
@@ -61,12 +62,19 @@
   font-size: 1.125rem;
 }
 
+/* "What" takes its own line. "Where" shares one with the button if it fits. */
+.search input:first-child {
+  flex-basis: 100%;
+  border-bottom: 1px solid light-dark(#dde0e3, #373c42);
+}
+
 .search input::placeholder {
   color: var(--soft);
   opacity: 1;
 }
 
 .search button {
+  flex: 1 0 auto;
   min-height: 52px;
   white-space: nowrap;
   padding: 0 22px;
@@ -77,17 +85,6 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-}
-
-@media (max-width: 520px) {
-  .search {
-    flex-direction: column;
-  }
-
-  .search input {
-    flex: none;
-    width: 100%;
-  }
 }
 
 .page button:focus-visible,
@@ -126,11 +123,40 @@
   color: var(--accent);
 }
 
-.hiring {
-  margin-top: 40px;
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
 }
 
-.hiring h2 {
+.features button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid var(--edge);
+  border-radius: 23px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.features button:hover {
+  border-color: var(--accent);
+}
+
+.features button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.results {
+  margin-top: 32px;
+}
+
+.results h2 {
   margin: 0 0 6px;
   font-size: 1.75rem;
   line-height: 1.15;
@@ -142,29 +168,29 @@
   color: var(--soft);
 }
 
-.jobs {
+.results ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jobs li {
+.results li {
   padding: 18px 0;
   border-top: 1px solid light-dark(#dde0e3, #373c42);
 }
 
-.jobs h3 {
+.results h3 {
   margin: 0;
   font-size: 1.3rem;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
-.jobs p {
+.results li p {
   margin: 4px 0 0;
 }
 
-.jobs .details {
+.results .details {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
