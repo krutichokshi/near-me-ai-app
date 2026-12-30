@@ -34,7 +34,7 @@ export default function AddCategory() {
     <main className={styles.screen}>
       <BackLink href={addFrom}>Back</BackLink>
       <h1>What else do you need nearby?</h1>
-      <form className={styles.form} onSubmit={done}>
+      <form className={`${styles.form} ${styles.addForm}`} onSubmit={done}>
         <label className={styles.label} htmlFor="category">
           Type anything
         </label>

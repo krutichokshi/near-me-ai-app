@@ -25,46 +25,52 @@ export default function Jobs() {
       <p className={styles.soft}>
         {jobs.length} {jobs.length === 1 ? "role" : "roles"} within a {range.label}, closest first
       </p>
-      <label className={styles.label} htmlFor="role">
-        Role or skill
-      </label>
-      <input
-        id="role"
-        className={styles.input}
-        type="text"
-        placeholder="For example, software engineer"
-        value={role}
-        onChange={(event) => update({ role: event.target.value })}
-      />
-      <div className={styles.chips}>
-        {["Hybrid", "Part-time"].map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={styles.chip}
-            aria-pressed={filters.includes(filter)}
-            onClick={() => toggle(filter)}
-          >
-            {filter}
-          </button>
-        ))}
+      <div className={styles.columns}>
+        <div>
+          <label className={styles.label} htmlFor="role">
+            Role or skill
+          </label>
+          <input
+            id="role"
+            className={styles.input}
+            type="text"
+            placeholder="For example, software engineer"
+            value={role}
+            onChange={(event) => update({ role: event.target.value })}
+          />
+          <div className={styles.chips}>
+            {["Hybrid", "Part-time"].map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={styles.chip}
+                aria-pressed={filters.includes(filter)}
+                onClick={() => toggle(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <ExampleNote />
+          {!jobs.length && <p>No jobs match. Try another role, or turn off a filter.</p>}
+          <ul className={styles.list}>
+            {jobs.map((job) => (
+              <li key={job.id}>
+                <Link href="/job" className={styles.row} onClick={() => update({ jobId: job.id })}>
+                  <span className={styles.facts}>
+                    <strong>{job.role}</strong>
+                    <span>{job.company}</span>
+                    <small>Checked {job.checked}</small>
+                  </span>
+                  <Travel item={job} range={range} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <ExampleNote />
-      {!jobs.length && <p>No jobs match. Try another role, or turn off a filter.</p>}
-      <ul className={styles.list}>
-        {jobs.map((job) => (
-          <li key={job.id}>
-            <Link href="/job" className={styles.row} onClick={() => update({ jobId: job.id })}>
-              <span className={styles.facts}>
-                <strong>{job.role}</strong>
-                <span>{job.company}</span>
-                <small>Checked {job.checked}</small>
-              </span>
-              <Travel item={job} range={range} />
-            </Link>
-          </li>
-        ))}
-      </ul>
     </main>
   );
 }

@@ -96,54 +96,58 @@ export default function Home() {
       </p>
 
       <form className={styles.form} onSubmit={show}>
-        <label className={styles.label} htmlFor="address">
-          Home address
-        </label>
-        <input
-          id="address"
-          className={styles.input}
-          type="text"
-          placeholder="Street, city or postal code"
-          autoComplete="street-address"
-          value={text}
-          onChange={typeAddress}
-        />
-        <button type="button" className={styles.textButton} onClick={useLocation}>
-          Use my current location
-        </button>
-        <p role="status" className={styles.message}>
-          {message}
-        </p>
-        {matches.length > 0 && (
-          <ul className={styles.matches}>
-            {matches.map((match) => (
-              <li key={match.label}>
-                <button type="button" onClick={() => open(match)}>
-                  {match.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <h2 className={styles.label}>What matters to you?</h2>
-        <div className={styles.chips}>
-          {options.map((name) => (
-            <button
-              key={name}
-              type="button"
-              className={styles.chip}
-              aria-pressed={picked.includes(name)}
-              onClick={() => toggle(name)}
-            >
-              {name}
+        <div className={styles.homeColumns}>
+          <div>
+            <label className={styles.label} htmlFor="address">
+              Home address
+            </label>
+            <input
+              id="address"
+              className={styles.input}
+              type="text"
+              placeholder="Street, city or postal code"
+              autoComplete="street-address"
+              value={text}
+              onChange={typeAddress}
+            />
+            <button type="button" className={styles.textButton} onClick={useLocation}>
+              Use my current location
             </button>
-          ))}
-          <Link href="/add" className={styles.addChip} onClick={() => update({ addFrom: "/" })}>
-            + Add your own
-          </Link>
+            <p role="status" className={styles.message}>
+              {message}
+            </p>
+            {matches.length > 0 && (
+              <ul className={styles.matches}>
+                {matches.map((match) => (
+                  <li key={match.label}>
+                    <button type="button" onClick={() => open(match)}>
+                      {match.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div>
+            <h2 className={styles.label}>What matters to you?</h2>
+            <div className={styles.chips}>
+              {options.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={styles.chip}
+                  aria-pressed={picked.includes(name)}
+                  onClick={() => toggle(name)}
+                >
+                  {name}
+                </button>
+              ))}
+              <Link href="/add" className={styles.addChip} onClick={() => update({ addFrom: "/" })}>
+                + Add your own
+              </Link>
+            </div>
+          </div>
         </div>
-
         <button type="submit" className={styles.main}>
           Show what&apos;s nearby
         </button>

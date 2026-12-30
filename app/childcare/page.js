@@ -32,41 +32,47 @@ export default function Childcare() {
         {places.length} {places.length === 1 ? "place" : "places"} within a {range.label}, closest
         first
       </p>
-      <label className={styles.label} htmlFor="age">
-        Child&apos;s age
-      </label>
-      <select
-        id="age"
-        className={styles.input}
-        value={age}
-        onChange={(event) => update({ age: event.target.value })}
-      >
-        {ages.map(({ id, label }) => (
-          <option key={id} value={id}>
-            {label}
-          </option>
-        ))}
-      </select>
-      <ExampleNote />
-      {!places.length && <p>No places match. Try another age, or go further.</p>}
-      <ul className={styles.list}>
-        {places.map((place) => (
-          <li key={place.name}>
-            <div className={styles.row}>
-              <span className={styles.facts}>
-                <strong>{place.name}</strong>
-                <span>{takes(place)}</span>
-                <small>Openings: call to confirm</small>
-              </span>
-              <Travel item={place} range={range} />
-            </div>
-            <div className={styles.actions}>
-              <LaterButton note="With real places, this calls them.">Call</LaterButton>
-              <LaterButton note="With real places, this opens their site.">Website</LaterButton>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.columns}>
+        <div>
+          <label className={styles.label} htmlFor="age">
+            Child&apos;s age
+          </label>
+          <select
+            id="age"
+            className={styles.input}
+            value={age}
+            onChange={(event) => update({ age: event.target.value })}
+          >
+            {ages.map(({ id, label }) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <ExampleNote />
+          {!places.length && <p>No places match. Try another age, or go further.</p>}
+          <ul className={styles.list}>
+            {places.map((place) => (
+              <li key={place.name}>
+                <div className={styles.row}>
+                  <span className={styles.facts}>
+                    <strong>{place.name}</strong>
+                    <span>{takes(place)}</span>
+                    <small>Openings: call to confirm</small>
+                  </span>
+                  <Travel item={place} range={range} />
+                </div>
+                <div className={styles.actions}>
+                  <LaterButton note="With real places, this calls them.">Call</LaterButton>
+                  <LaterButton note="With real places, this opens their site.">Website</LaterButton>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </main>
   );
 }
