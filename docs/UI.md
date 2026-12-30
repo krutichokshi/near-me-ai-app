@@ -1,5 +1,7 @@
 # UI: snapshot, section, place
 
+> **Replaced on 2026-12-30 by [PRODUCT.md](PRODUCT.md).** Kept for history only. Don't build from this.
+
 How the app looks and behaves. Goes with [PRD.md](PRD.md) and [BACKLOG.md](BACKLOG.md).
 
 Status: the structure started from a [clickable wireframe](https://claude.ai/artifact/L1jgdVXPHqiH5w5CeecdsC) on 2026-12-28. The map then moved off the first screen, so the wireframe in the app is the current version. The 3D map style comes from an earlier [map mockup](https://claude.ai/artifact/J17qrCBwdC7ENyU7UmWDiE). Both are private to their owner. Visual polish comes later. Items marked **(proposed)** still need confirming.

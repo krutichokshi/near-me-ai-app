@@ -1,5 +1,7 @@
 # Neighbourhood Explorer: PRD
 
+> **Replaced on 2026-12-30 by [PRODUCT.md](PRODUCT.md).** Kept for history only. Don't build from this.
+
 Working title. Status: draft, updated 2026-12-26. Items marked **(proposed)** are suggestions that did not come from the interview.
 
 ## Problem
