@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Hiring from "./Hiring";
 import { findNeighbourhood, searchAddress } from "./lookup";
 import styles from "./page.module.css";
 
 const ASKING = "Finding your neighbourhood. If your browser asks, allow your location.";
 const DENIED = "Your location is turned off for this site. Search for an address instead.";
 const NOT_FOUND = "We couldn't find your location. Search for an address instead.";
-// Shown until the explore page is built (the next task).
-const NOT_BUILT = "The explore page comes next. This button will open it.";
 const LOOKUP_FAILED = "The address lookup isn't answering. Try again in a moment.";
 
 function getPosition() {
@@ -26,17 +25,21 @@ function getPosition() {
 
 export default function Landing() {
   const [place, setPlace] = useState(null);
+  const [exploring, setExploring] = useState(false);
   const [message, setMessage] = useState(ASKING);
   const [choices, setChoices] = useState([]);
   const [text, setText] = useState("");
   // Counts requests, so a slow answer never replaces a newer one.
   const latest = useRef(0);
 
-  const locate = useCallback(async (foundMessage = "") => {
+  const locate = useCallback(async (thenExplore = false) => {
     const request = ++latest.current;
     const show = (nextPlace, nextMessage) => {
       if (request !== latest.current) return;
-      if (nextPlace) setPlace(nextPlace);
+      if (nextPlace) {
+        setPlace(nextPlace);
+        setExploring(thenExplore);
+      }
       setMessage(nextMessage);
     };
 
@@ -49,7 +52,7 @@ export default function Landing() {
     }
     if (request !== latest.current) return;
     try {
-      show(await findNeighbourhood(coords.latitude, coords.longitude), foundMessage);
+      show(await findNeighbourhood(coords.latitude, coords.longitude), "");
     } catch {
       show(null, LOOKUP_FAILED);
     }
@@ -64,10 +67,11 @@ export default function Landing() {
     setChoices([]);
     if (place) {
       latest.current++;
-      setMessage(NOT_BUILT);
+      setMessage("");
+      setExploring(true);
     } else {
       setMessage(ASKING);
-      locate(NOT_BUILT);
+      locate(true);
     }
   }
 
@@ -101,6 +105,10 @@ export default function Landing() {
     } catch {
       if (request === latest.current) setMessage(LOOKUP_FAILED);
     }
+  }
+
+  if (exploring) {
+    return <Hiring place={place} onBack={() => setExploring(false)} />;
   }
 
   return (

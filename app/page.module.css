@@ -148,6 +148,66 @@
   color: var(--accent);
 }
 
+.explorePage {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.explorePage h1:focus {
+  outline: none;
+}
+
+.back {
+  min-height: 48px;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.example {
+  margin: 0 0 8px;
+  color: var(--soft);
+}
+
+.jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs li {
+  padding: 18px 0;
+  border-top: 1px solid light-dark(#dde0e3, #373c42);
+}
+
+.jobs h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.jobs p {
+  margin: 4px 0 0;
+}
+
+.jobs .details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  color: var(--soft);
+}
+
 .credit {
   font-size: 0.875rem;
   color: var(--soft);
