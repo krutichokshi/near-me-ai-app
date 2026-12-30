@@ -20,7 +20,9 @@ While the app is running, saved changes appear in the browser without a restart.
 
 | Path | What it's for |
 |---|---|
-| `app/page.js` | The home page |
+| `app/page.js` | The Home screen. Each other screen has its own folder, such as `app/jobs` |
+| `app/exampleData.js` | The made-up results and the list of categories |
+| `app/Choices.js` | Remembers the address and choices between screens |
 | `app/layout.js` | The frame around every page, including the browser tab title |
 | `app/globals.css` | Colours and styles used everywhere |
 | `tests/` | Automated tests |

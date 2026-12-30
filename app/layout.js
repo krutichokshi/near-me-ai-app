@@ -1,14 +1,17 @@
+import { ChoicesProvider } from "./Choices";
 import "./globals.css";
 
 export const metadata = {
   title: "Neighbourhood Explorer",
-  description: "See what's around you, on a map and in a list.",
+  description: "See if life works from an address: how far jobs, childcare and more would be.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ChoicesProvider>{children}</ChoicesProvider>
+      </body>
     </html>
   );
 }

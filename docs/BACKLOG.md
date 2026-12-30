@@ -10,13 +10,13 @@ Based on [PRODUCT.md](PRODUCT.md) and its [wireframes](https://claude.ai/artifac
 |---|---|---|---|
 | **Stage 1** | **The screens, with example data** | | |
 | 1 | Set up the project | - | Done |
-| 2 | Home | 1 | To do |
-| 3 | Add your own category | 2 | To do |
-| 4 | Area overview | 2 | To do |
-| 5 | Jobs list | 4 | To do |
-| 6 | Job detail | 5 | To do |
-| 7 | Childcare list | 4 | To do |
-| 8 | Simple list for other categories | 4 | To do |
+| 2 | Home | 1 | Ready for you to try |
+| 3 | Add your own category | 2 | Ready for you to try |
+| 4 | Area overview | 2 | Ready for you to try |
+| 5 | Jobs list | 4 | Ready for you to try |
+| 6 | Job detail | 5 | Ready for you to try |
+| 7 | Childcare list | 4 | Ready for you to try |
+| 8 | Simple list for other categories | 4 | Ready for you to try |
 | 9 | Try it and decide | 2 to 8 | To do |
 | **Stage 2** | **Real data** | | |
 | 10 | Real childcare | 7, 9 | To do |
