@@ -84,3 +84,20 @@ test("a street address gives the address, not each shop in the building", async 
   expect(await title("Liberty Village")).toBeInTheDocument();
   expect(screen.queryByText(/Shop A/)).not.toBeInTheDocument();
 });
+
+test("the explore button names the neighbourhood once it is known", async () => {
+  setUp({ location: allow, answer: liberty });
+  expect(
+    screen.getByRole("button", { name: "Explore your neighbourhood" }),
+  ).toBeInTheDocument();
+  fireEvent.click(await screen.findByRole("button", { name: "Explore Liberty Village" }));
+  expect(screen.getByRole("status")).toHaveTextContent("The explore page comes next");
+});
+
+test("explore asks for the location again when it isn't known", async () => {
+  setUp({ location: deny, answer: liberty });
+  await screen.findByText(/location is turned off/);
+  navigator.geolocation.getCurrentPosition.mockImplementation(allow);
+  fireEvent.click(screen.getByRole("button", { name: "Explore your neighbourhood" }));
+  expect(await title("Liberty Village")).toBeInTheDocument();
+});

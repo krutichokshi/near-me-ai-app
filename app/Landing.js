@@ -7,6 +7,8 @@ import styles from "./page.module.css";
 const ASKING = "Finding your neighbourhood. If your browser asks, allow your location.";
 const DENIED = "Your location is turned off for this site. Search for an address instead.";
 const NOT_FOUND = "We couldn't find your location. Search for an address instead.";
+// Shown until the explore page is built (the next task).
+const NOT_BUILT = "The explore page comes next. This button will open it.";
 const LOOKUP_FAILED = "The address lookup isn't answering. Try again in a moment.";
 
 function getPosition() {
@@ -30,7 +32,7 @@ export default function Landing() {
   // Counts requests, so a slow answer never replaces a newer one.
   const latest = useRef(0);
 
-  const locate = useCallback(async () => {
+  const locate = useCallback(async (foundMessage = "") => {
     const request = ++latest.current;
     const show = (nextPlace, nextMessage) => {
       if (request !== latest.current) return;
@@ -47,7 +49,7 @@ export default function Landing() {
     }
     if (request !== latest.current) return;
     try {
-      show(await findNeighbourhood(coords.latitude, coords.longitude), "");
+      show(await findNeighbourhood(coords.latitude, coords.longitude), foundMessage);
     } catch {
       show(null, LOOKUP_FAILED);
     }
@@ -58,11 +60,15 @@ export default function Landing() {
     locate();
   }, [locate]);
 
-  function useMyLocation() {
+  function explore() {
     setChoices([]);
-    setText("");
-    setMessage(ASKING);
-    locate();
+    if (place) {
+      latest.current++;
+      setMessage(NOT_BUILT);
+    } else {
+      setMessage(ASKING);
+      locate(NOT_BUILT);
+    }
   }
 
   function choose(nextPlace) {
@@ -118,14 +124,6 @@ export default function Landing() {
           <button type="submit">Search</button>
         </form>
 
-        <button type="button" className={styles.locate} onClick={useMyLocation}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-            <circle cx="12" cy="12" r="6" />
-          </svg>
-          Use my location
-        </button>
-
         <p className={styles.message} role="status">
           {message}
         </p>
@@ -141,6 +139,12 @@ export default function Landing() {
             ))}
           </ul>
         )}
+
+        <p className={styles.or}>or</p>
+
+        <button type="button" className={styles.explore} onClick={explore}>
+          Explore {place ? place.name : "your neighbourhood"}
+        </button>
       </div>
 
       <footer className={styles.credit}>

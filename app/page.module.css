@@ -77,33 +77,39 @@
   cursor: pointer;
 }
 
-.locate {
-  display: inline-flex;
+.or {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  margin-top: 8px;
-  padding: 0 8px;
-  border: 0;
+  gap: 16px;
+  margin: 16px 0;
+  color: var(--soft);
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: light-dark(#dde0e3, #373c42);
+}
+
+.explore {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
   background: none;
   color: var(--accent);
   font: inherit;
+  font-size: 1.125rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.locate:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.locate svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
+.explore:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .page button:focus-visible,
