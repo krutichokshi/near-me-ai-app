@@ -28,6 +28,8 @@ While the app is running, saved changes appear in the browser without a restart.
 | `tests/` | Automated tests |
 | `scripts/`, `.githooks/` | The check that keeps keys out of commits |
 | `docs/PRODUCT.md` | What we're building, for whom, and the rules. Start here |
+| `docs/SCREENS.md` | Every screen, its file and where it leads |
+| `docs/stories/` | How each story will be built, agreed before coding |
 | `docs/BACKLOG.md` | Stories, tasks and their status |
 | `docs/DECISIONS.md` | What we decided and why |
 | `docs/PRD.md`, `docs/UI.md` | The earlier plan, kept for history |

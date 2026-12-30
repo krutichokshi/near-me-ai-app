@@ -4,6 +4,8 @@ What we chose, why, and what we turned down. Newest first. To change a decision,
 
 | Date | Decision | Why | Turned down |
 |---|---|---|---|
+| 2026-12-30 | Write a plan for each story, split into frontend and backend, before building it | We agree on how it works before any code | Planning while building |
+| 2026-12-30 | Make jobs real first | It's the product owner's first priority | Childcare first, which has easier data |
 | 2026-12-30 | Follow [PRODUCT.md](PRODUCT.md), and keep the old PRD and UI notes only for history | It asks one clear question: "Does life work from this address?" | Updating the old PRD and UI notes |
 | 2026-12-30 | Ask for an address first, and use the current location only when someone chooses it | Every result depends on the address, and location being off must never block a search | Asking for the location when the page opens |
 | 2026-12-30 | Let people pick several categories and add their own | Different people need different things | The same 20 categories for everyone, and one "What are you looking for?" box |
@@ -24,7 +26,7 @@ What we chose, why, and what we turned down. Newest first. To change a decision,
 
 ## Still open
 
-- Which job source to use, and what its rules let us show: story 12
-- What to do about childcare websites, home daycares and places outside Toronto: story 10
+- Whether Adzuna's jobs are local and precise enough: story 10
 - Which service works out drive times: story 11
-- Whether the overview answers the main question: story 9
+- What to do about childcare websites, home daycares and places outside Toronto: story 12
+- Whether to keep using Nominatim for addresses. [Its rules](https://operations.osmfoundation.org/policies/nominatim/) want the developer to choose it knowingly, and allow one request a second for the whole app
