@@ -70,7 +70,7 @@ export default function Landing() {
     event.preventDefault();
     const query = text.trim();
     setChoices([]);
-    // An empty box means what it says: near me.
+    // With no address typed, the button says "Near me".
     if (!query) {
       setMessage(ASKING);
       locate();
@@ -107,14 +107,14 @@ export default function Landing() {
         <form className={styles.search} role="search" onSubmit={search}>
           <input
             type="search"
-            aria-label="Near me, or type an address"
-            placeholder="Near me"
+            aria-label="Address or neighbourhood"
+            placeholder="Enter an address"
             autoComplete="street-address"
             enterKeyHint="search"
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <button type="submit">Search</button>
+          <button type="submit">{text.trim() ? "Search" : "Near me"}</button>
         </form>
 
         <p className={styles.message} role="status">

@@ -93,11 +93,14 @@ test("shows example jobs once the location is known, and not before", async () =
   expect(screen.getAllByRole("listitem")).toHaveLength(5);
 });
 
-test("searching with an empty box looks near me", async () => {
+test("the button says Near me until an address is typed", async () => {
   setUp({ location: deny, answer: liberty });
   await screen.findByText(/location is turned off/);
-  expect(screen.getByPlaceholderText("Near me")).toBeInTheDocument();
+  const box = screen.getByRole("searchbox");
+  fireEvent.change(box, { target: { value: "King Street" } });
+  expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
+  fireEvent.change(box, { target: { value: "" } });
   navigator.geolocation.getCurrentPosition.mockImplementation(allow);
-  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  fireEvent.click(screen.getByRole("button", { name: "Near me" }));
   expect(await title("Liberty Village")).toBeInTheDocument();
 });

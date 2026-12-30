@@ -67,6 +67,8 @@
 }
 
 .search button {
+  min-width: 104px;
+  white-space: nowrap;
   padding: 0 22px;
   border: 0;
   border-radius: 11px;
