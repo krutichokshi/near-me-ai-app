@@ -12,8 +12,8 @@
 .content {
   width: 100%;
   max-width: 620px;
-  margin: auto;
-  padding: 32px 0 8vh;
+  margin: 0 auto;
+  padding: clamp(24px, 10vh, 96px) 0 48px;
 }
 
 .heading {
@@ -77,41 +77,6 @@
   cursor: pointer;
 }
 
-.or {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 16px 0;
-  color: var(--soft);
-}
-
-.or::before,
-.or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: light-dark(#dde0e3, #373c42);
-}
-
-.explore {
-  width: 100%;
-  min-height: 64px;
-  padding: 12px 20px;
-  border: 1.5px solid var(--accent);
-  border-radius: 16px;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 1.125rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.explore:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 .page button:focus-visible,
 .page a:focus-visible {
   outline: 3px solid var(--accent);
@@ -148,33 +113,19 @@
   color: var(--accent);
 }
 
-.explorePage {
-  width: 100%;
-  max-width: 620px;
-  margin: 0 auto;
-  padding-bottom: 48px;
+.hiring {
+  margin-top: 40px;
 }
 
-.explorePage h1:focus {
-  outline: none;
-}
-
-.back {
-  min-height: 48px;
-  margin-bottom: 20px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
+.hiring h2 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .example {
-  margin: 0 0 8px;
+  margin: 0 0 14px;
   color: var(--soft);
 }
 
@@ -189,7 +140,7 @@
   border-top: 1px solid light-dark(#dde0e3, #373c42);
 }
 
-.jobs h2 {
+.jobs h3 {
   margin: 0;
   font-size: 1.3rem;
   line-height: 1.25;
@@ -209,6 +160,7 @@
 }
 
 .credit {
+  margin-top: auto;
   font-size: 0.875rem;
   color: var(--soft);
 }

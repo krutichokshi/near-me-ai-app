@@ -31,10 +31,10 @@ Checks **(proposed)**:
 One page that answers "what's around here?"
 
 1. **Choose a location.** Use my current location, or type an address. Works anywhere in Canada, such as a friend's place.
-2. **See what's around straight away, with no search needed.** A 3D street map with you on it, beside a list of nearby places. See [UI.md](UI.md).
-3. **Filter by category.** Five sections and 20 categories (listed below) across the top filter the list and map together. Restaurants can be filtered by cuisine where known **(proposed)**.
+2. **See what's around straight away, with no search needed.** A snapshot of the area: five sections with a count and a few nearby places each. A 3D street map with you on it appears once you open a section, or from a Map button. See [UI.md](UI.md).
+3. **Go into a section.** The five sections hold 20 categories (listed below). Opening one shows its places, and choosing a category filters the list and map together. Restaurants can be filtered by cuisine where known **(proposed)**.
 4. **Search nearby.** A box that filters the places found by name, type, cuisine or street.
-5. **Place basics.** Name, type, address if known, walking time, and a link to directions.
+5. **Place basics.** Name, type, walking time and a link to directions, plus street, opening hours and website when listed.
 
 **Added once Google ratings are in place**
 
@@ -45,7 +45,7 @@ It must work well on a phone browser **(proposed)**. No sign-in.
 
 ## Categories
 
-Everyone sees every category. The app doesn't ask about age, family or relationships. The groupings and exact list are **(proposed)**.
+Everyone starts with every category. The app doesn't ask about age, family or relationships. The groupings and exact list are **(proposed)**.
 
 | Section | Category | What's in it |
 |---|---|---|
@@ -114,7 +114,8 @@ Decision: launch to friends on the OpenStreetMap map, then choose. Until Google'
 
 **Later, or only if needed**
 - The map following you as you walk, and other visual polish
-- Photos and opening hours
+- An area where people choose which categories they see
+- Photos
 - Accounts, saved places and sharing
 - Our own reviews or tips from locals
 - Countries outside Canada

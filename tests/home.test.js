@@ -85,21 +85,19 @@ test("a street address gives the address, not each shop in the building", async 
   expect(screen.queryByText(/Shop A/)).not.toBeInTheDocument();
 });
 
-test("explore opens the jobs near the neighbourhood, and Back returns", async () => {
+test("shows example jobs once the location is known, and not before", async () => {
   setUp({ location: allow, answer: liberty });
-  fireEvent.click(await screen.findByRole("button", { name: "Explore Liberty Village" }));
-  expect(await title("Hiring near you")).toHaveFocus();
-  expect(screen.getByText("Liberty Village, Toronto, Ontario")).toBeInTheDocument();
+  expect(screen.queryByText("Hiring near you")).not.toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Hiring near you" })).toBeInTheDocument();
   expect(screen.getByText(/example jobs, not real/)).toBeInTheDocument();
   expect(screen.getAllByRole("listitem")).toHaveLength(5);
-  fireEvent.click(screen.getByRole("button", { name: "Back" }));
-  expect(await title("Liberty Village")).toBeInTheDocument();
 });
 
-test("explore asks for the location first when it isn't known", async () => {
+test("searching with an empty box looks near me", async () => {
   setUp({ location: deny, answer: liberty });
   await screen.findByText(/location is turned off/);
+  expect(screen.getByPlaceholderText("Near me")).toBeInTheDocument();
   navigator.geolocation.getCurrentPosition.mockImplementation(allow);
-  fireEvent.click(screen.getByRole("button", { name: "Explore your neighbourhood" }));
-  expect(await title("Hiring near you")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  expect(await title("Liberty Village")).toBeInTheDocument();
 });

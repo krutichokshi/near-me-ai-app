@@ -25,21 +25,17 @@ function getPosition() {
 
 export default function Landing() {
   const [place, setPlace] = useState(null);
-  const [exploring, setExploring] = useState(false);
   const [message, setMessage] = useState(ASKING);
   const [choices, setChoices] = useState([]);
   const [text, setText] = useState("");
   // Counts requests, so a slow answer never replaces a newer one.
   const latest = useRef(0);
 
-  const locate = useCallback(async (thenExplore = false) => {
+  const locate = useCallback(async () => {
     const request = ++latest.current;
     const show = (nextPlace, nextMessage) => {
       if (request !== latest.current) return;
-      if (nextPlace) {
-        setPlace(nextPlace);
-        setExploring(thenExplore);
-      }
+      if (nextPlace) setPlace(nextPlace);
       setMessage(nextMessage);
     };
 
@@ -63,18 +59,6 @@ export default function Landing() {
     locate();
   }, [locate]);
 
-  function explore() {
-    setChoices([]);
-    if (place) {
-      latest.current++;
-      setMessage("");
-      setExploring(true);
-    } else {
-      setMessage(ASKING);
-      locate(true);
-    }
-  }
-
   function choose(nextPlace) {
     setPlace(nextPlace);
     setChoices([]);
@@ -85,9 +69,14 @@ export default function Landing() {
   async function search(event) {
     event.preventDefault();
     const query = text.trim();
-    if (!query) return;
-    const request = ++latest.current;
     setChoices([]);
+    // An empty box means what it says: near me.
+    if (!query) {
+      setMessage(ASKING);
+      locate();
+      return;
+    }
+    const request = ++latest.current;
     setMessage("Searching…");
     try {
       const found = await searchAddress(query);
@@ -107,10 +96,6 @@ export default function Landing() {
     }
   }
 
-  if (exploring) {
-    return <Hiring place={place} onBack={() => setExploring(false)} />;
-  }
-
   return (
     <main className={styles.page}>
       <div className={styles.content}>
@@ -122,8 +107,8 @@ export default function Landing() {
         <form className={styles.search} role="search" onSubmit={search}>
           <input
             type="search"
-            aria-label="Address or neighbourhood"
-            placeholder={place ? "Look somewhere else" : "Enter an address"}
+            aria-label="Near me, or type an address"
+            placeholder="Near me"
             autoComplete="street-address"
             enterKeyHint="search"
             value={text}
@@ -133,7 +118,7 @@ export default function Landing() {
         </form>
 
         <p className={styles.message} role="status">
-          {message}
+          {message || "Or type an address to look somewhere else."}
         </p>
 
         {choices.length > 0 && (
@@ -148,11 +133,7 @@ export default function Landing() {
           </ul>
         )}
 
-        <p className={styles.or}>or</p>
-
-        <button type="button" className={styles.explore} onClick={explore}>
-          Explore {place ? place.name : "your neighbourhood"}
-        </button>
+        {place && <Hiring />}
       </div>
 
       <footer className={styles.credit}>

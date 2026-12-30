@@ -12,11 +12,11 @@ Based on [PRD.md](PRD.md) and [UI.md](UI.md). Stories are numbered in build orde
 |---|---|---|---|
 | **Stage 1** | **Free version** | | |
 | 1 | Set up the project and open it on localhost | - | Done |
-| 2 | Build the wireframe | 1 | To do |
+| 2 | Build the wireframe | 1 | Ready for you to try |
 | 3 | Choose the free map and place services | - | To do |
-| 4 | See nearby places in a list | 2, 3 | To do |
+| 4 | See real places in the snapshot | 2, 3 | To do |
 | 5 | See them on a 3D map | 4 | To do |
-| 6 | Filter by category | 4, 5 | To do |
+| 6 | Open a section and filter by category | 4, 5 | To do |
 | 7 | Choose a place and get directions | 5 | To do |
 | 8 | Use my current location | 4 | To do |
 | 9 | Type an address | 4 | To do |
@@ -31,6 +31,9 @@ Based on [PRD.md](PRD.md) and [UI.md](UI.md). Stories are numbered in build orde
 | 16 | See ratings while they're free | 15 | To do |
 | 17 | Know when ratings are unavailable | 16 | To do |
 | 18 | Discover hidden gems | 14, 16 | To do |
+| **Later** | **Not scheduled yet** | | |
+| 19 | Choose which categories I see | 6 | To do |
+| 20 | Explore my neighbourhood | 4, 8 | To do |
 
 ---
 
@@ -65,12 +68,28 @@ As the developer, I want an empty project that runs on my Mac, so that we have a
 
 As the product owner, I want to see the page's structure in the browser, so that I can approve the layout before features are built.
 
-Plain grey boxes with placeholder text: no real places, map or styling.
+Plain grey screens with placeholder text: no real places, map or styling. Redesigned on 2026-12-28 after a design review. See UI.md.
 
-- [ ] The page has the areas in UI.md: categories on top, list on the left, map area on the right.
-- [ ] On a phone, the order is categories, map area, then list.
-- [ ] The search box, "Change" link, map buttons and an opened place each have a spot.
-- [ ] Placeholders are clearly labelled, so nobody mistakes them for real places.
+**2a. Main areas on a computer**
+- [x] The page has areas for categories, list and map. The category bar was later replaced by the snapshot.
+
+**2b. Snapshot**
+- [x] The title is the location, with Search and Map buttons beside it.
+- [x] Each of the five sections shows a count and placeholder places: two on a phone, three on a computer.
+- [x] There is no map on this screen, and on a computer the sections use the full width.
+- [x] The Map button opens a large map area, and Back returns.
+
+**2c. Section**
+- [x] Choosing a section shows its category buttons and a longer placeholder list. Choosing a category filters it.
+- [x] The map area appears: a strip above the list on a phone, and on the right on a computer.
+- [x] Back returns to the snapshot.
+
+**2d. Place**
+- [x] Choosing a place shows its details, with a spot for each one in UI.md.
+- [x] Back returns to the screen it was opened from.
+
+**For all**
+- [x] Placeholders are clearly labelled, so nobody mistakes them for real places.
 - [ ] You approve the layout before story 4 starts.
 
 ### 3. Choose the free map and place services
@@ -92,20 +111,19 @@ Each task ends with a short comparison and a recommendation. You approve each pi
 - [ ] It is free at friends-only scale, and its limits and rules are written down with a link.
 - [ ] We know what the app does if it is slow or down.
 
-### 4. See nearby places in a list
+### 4. See real places in the snapshot
 
 As a newcomer, I want to see what's around me straight away, so that I get a feel for the area without knowing what to search for.
 
 Starts at a fixed Liberty Village location. Stories 8 and 9 make it changeable.
 
-- [ ] The list shows places from all 20 categories in the PRD within about a 15-minute walk, with no questions asked.
-- [ ] Each shows an icon, name, type, address if known, and estimated walking time.
-- [ ] "Everything" mixes categories, so no single one fills the top of the list.
+- [ ] The snapshot shows the five sections with counts and a few places each, drawn from all 20 categories in the PRD within about a 15-minute walk, with no questions asked.
+- [ ] Each place shows its name, type and estimated walking time.
+- [ ] Those places come from different categories, and large chains aren't picked.
 - [ ] If fewer than 20 places are found, the search widens once, and the page shows the distance used **(proposed)**.
-- [ ] Unnamed playgrounds and dog parks appear by type. Other unnamed places are left out.
+- [ ] Unnamed playgrounds and dog parks say what they're near. Other unnamed places are left out.
 - [ ] The same place isn't listed twice, even if its name is spelled slightly differently.
 - [ ] In Ontario, Baby & toddler includes EarlyON centres from the province's free list.
-- [ ] Long lists load in steps.
 - [ ] Loading, nothing found and failed states match UI.md.
 - [ ] Categories are defined in one place, so adding one is a small change.
 
@@ -113,6 +131,9 @@ Starts at a fixed Liberty Village location. Stories 8 and 9 make it changeable.
 
 As a newcomer, I want to see places on a map around me, so that I understand where things are.
 
+- [ ] The map appears on the section and place screens, not on the snapshot. On a phone it's a strip that can be made bigger. On a computer it fills the right side.
+- [ ] The Map button on the snapshot opens a large map of everything nearby.
+- [ ] The map loads only when it's first needed.
 - [ ] The map opens tilted in 3D, centred on me, with streets, parks, water and buildings.
 - [ ] I can drag, zoom, switch between 3D and 2D, and return to my position.
 - [ ] Pins show the category's icon in its section's colour. Crowded pins become dots, and names don't overlap.
@@ -120,13 +141,14 @@ As a newcomer, I want to see places on a map around me, so that I understand whe
 - [ ] If the map can't be drawn, a message appears and the list still works.
 - [ ] OpenStreetMap is credited.
 
-### 6. Filter by category
+### 6. Open a section and filter by category
 
 As a newcomer, I want to pick a category, so that I see only what interests me.
 
-- [ ] The top row shows Everything and the five sections. Choosing a section shows its categories with counts.
+- [ ] Choosing a section shows its places, with a button and count for each category.
 - [ ] The list and map always show the same results.
-- [ ] A single category is sorted nearest first.
+- [ ] Places are sorted nearest first, with street if known. Long lists load in steps.
+- [ ] The back arrow and the browser's back button both return to the snapshot, at the same spot.
 - [ ] I can clear the filter in one tap.
 - [ ] Filtering makes no new place search.
 - [ ] A category with no places shows 0 rather than disappearing.
@@ -135,8 +157,9 @@ As a newcomer, I want to pick a category, so that I see only what interests me.
 
 As a newcomer, I want to choose a place and get directions, so that I can go there.
 
-- [ ] Choosing a place in the list or on the map highlights it in both.
-- [ ] The map moves to it, and its row scrolls into view.
+- [ ] Choosing a place in a list or on the map opens its screen, and the map moves to it.
+- [ ] It shows name, type and walking time, plus street, opening hours and website when listed. Missing details are left out.
+- [ ] Back returns to the previous screen, at the same spot.
 - [ ] "Get directions" opens walking directions in a separate tab.
 - [ ] Everything can be done from the list by keyboard and screen reader.
 
@@ -163,8 +186,8 @@ As a visitor, I want to enter any Canadian address, so that I can explore around
 
 As a newcomer, I want to search what's around me, so that I can find something specific quickly.
 
+- [ ] Search opens from the icon on the snapshot.
 - [ ] Typing filters the list and map by name, type, cuisine or street.
-- [ ] It works together with the chosen category.
 - [ ] If nothing matches, I see a hint to try another word or category.
 - [ ] It makes no new place search.
 
@@ -229,7 +252,7 @@ As the product owner, I want Google use to stop before the free limit, so that I
 
 As a newcomer, I want ratings and review counts, so that I can judge which places are worth trying.
 
-- [ ] Choosing a single category makes one Google search if the counter allows it. "Everything" and sections make none.
+- [ ] Choosing a single category makes one Google search if the counter allows it. The snapshot and sections make none.
 - [ ] Rating and review count show where available, in the way agreed in story 14.
 - [ ] No Google place data appears on a non-Google map.
 - [ ] No Google place data is stored, except place IDs if needed.
@@ -254,6 +277,29 @@ As a newcomer, I want to see places that are loved but little known, so that I f
 - [ ] If nothing qualifies, the page says so and doesn't lower the bar.
 - [ ] The rating and review limits can be changed in one place.
 
+## Later
+
+### 19. Choose which categories I see
+
+As a user, I want an area where I can adjust my categories, so that the snapshot fits what I care about.
+
+- [ ] I can hide or show any category or section, and change the order of sections **(proposed)**.
+- [ ] Changes show in the snapshot straight away, and I can reset them.
+- [ ] Everyone starts with every category, and no personal questions are asked.
+- [ ] My choices are remembered on this device, with no sign-in.
+
+### 20. Explore my neighbourhood
+
+As a newcomer, I want to look around an area without searching, so that I get a feel for it.
+
+Tried as a button on the landing page mock on 2026-12-30, then moved here to keep that page simple.
+
+- [ ] The landing page has an "Explore your neighbourhood" button, which uses the area's name once it's known.
+- [ ] It opens four choices: groceries, cafes, restaurants and yoga **(proposed)**.
+- [ ] Choosing one shows the five closest places with walking times, and a way to see the rest.
+- [ ] Choosing a place opens it in Google Maps.
+- [ ] If the location is blocked, I can type an address instead.
+
 ---
 
 ## Open questions
@@ -264,4 +310,4 @@ As a newcomer, I want to see places that are loved but little known, so that I f
 
 ## Not in this backlog
 
-Visual polish, a map that follows you, photos and opening hours, search by need, events and baby classes, weekend plans, accounts, and everything else under "Not building yet" in the PRD.
+Visual polish, a map that follows you, photos, search by need, events and baby classes, weekend plans, accounts, and everything else under "Not building yet" in the PRD.
