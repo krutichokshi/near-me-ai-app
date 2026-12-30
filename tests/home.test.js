@@ -25,7 +25,7 @@ function setUp({ location, answer }) {
 
 function searchFor(text) {
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: text } });
-  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  fireEvent.click(screen.getByRole("button", { name: "Search near me" }));
 }
 
 const title = (name) => screen.findByRole("heading", { level: 1, name });
@@ -93,14 +93,10 @@ test("shows example jobs once the location is known, and not before", async () =
   expect(screen.getAllByRole("listitem")).toHaveLength(5);
 });
 
-test("the button says Near me until an address is typed", async () => {
+test("Search near me with nothing typed uses the current location", async () => {
   setUp({ location: deny, answer: liberty });
   await screen.findByText(/location is turned off/);
-  const box = screen.getByRole("searchbox");
-  fireEvent.change(box, { target: { value: "King Street" } });
-  expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
-  fireEvent.change(box, { target: { value: "" } });
   navigator.geolocation.getCurrentPosition.mockImplementation(allow);
-  fireEvent.click(screen.getByRole("button", { name: "Near me" }));
+  fireEvent.click(screen.getByRole("button", { name: "Search near me" }));
   expect(await title("Liberty Village")).toBeInTheDocument();
 });

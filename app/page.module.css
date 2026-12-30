@@ -67,7 +67,7 @@
 }
 
 .search button {
-  min-width: 104px;
+  min-height: 52px;
   white-space: nowrap;
   padding: 0 22px;
   border: 0;
@@ -77,6 +77,17 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .search {
+    flex-direction: column;
+  }
+
+  .search input {
+    flex: none;
+    width: 100%;
+  }
 }
 
 .page button:focus-visible,

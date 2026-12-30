@@ -70,7 +70,7 @@ export default function Landing() {
     event.preventDefault();
     const query = text.trim();
     setChoices([]);
-    // With no address typed, the button says "Near me".
+    // Nothing typed: use the current location.
     if (!query) {
       setMessage(ASKING);
       locate();
@@ -107,18 +107,18 @@ export default function Landing() {
         <form className={styles.search} role="search" onSubmit={search}>
           <input
             type="search"
-            aria-label="Address or neighbourhood"
-            placeholder="Enter an address"
+            aria-label="Address or area"
+            placeholder="Address or area"
             autoComplete="street-address"
             enterKeyHint="search"
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <button type="submit">{text.trim() ? "Search" : "Near me"}</button>
+          <button type="submit">Search near me</button>
         </form>
 
         <p className={styles.message} role="status">
-          {message || "Or type an address to look somewhere else."}
+          {message || "Type an address or area to look somewhere else."}
         </p>
 
         {choices.length > 0 && (
