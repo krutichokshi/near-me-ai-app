@@ -1,6 +1,6 @@
 # Neighbourhood Explorer
 
-A web app that shows what's around you, on a map and in a list. It's at an early stage: see `docs/BACKLOG.md` for what's built and what's next.
+A web app that helps you see whether life works from an address: how far jobs, childcare and everything else you need would be. It's at an early stage: see `docs/BACKLOG.md` for what's built and what's next.
 
 ## Start and stop
 
@@ -20,18 +20,22 @@ While the app is running, saved changes appear in the browser without a restart.
 
 | Path | What it's for |
 |---|---|
-| `app/page.js` | The home page |
+| `app/page.js` | The Home screen. Each other screen has its own folder, such as `app/jobs` |
+| `app/exampleData.js` | The made-up results and the list of categories |
+| `app/Choices.js` | Remembers the address and choices between screens |
 | `app/layout.js` | The frame around every page, including the browser tab title |
 | `app/globals.css` | Colours and styles used everywhere |
 | `tests/` | Automated tests |
 | `scripts/`, `.githooks/` | The check that keeps keys out of commits |
-| `docs/PRD.md` | What we're building and why |
-| `docs/UI.md` | How it looks and behaves |
+| `docs/PRODUCT.md` | What we're building, for whom, and the rules. Start here |
+| `docs/SCREENS.md` | Every screen, its file and where it leads |
+| `docs/stories/` | How each story will be built, agreed before coding |
 | `docs/BACKLOG.md` | Stories, tasks and their status |
 | `docs/DECISIONS.md` | What we decided and why |
+| `docs/PRD.md`, `docs/UI.md` | The earlier plan, kept for history |
 | `node_modules/`, `.next/` | Created automatically. Don't edit these |
 
-The other files in this folder are settings for Next.js, the tests and the code checker. `AGENTS.md` holds notes from Next.js for AI coding tools.
+The other files in this folder are settings for Next.js, the tests and the code checker. `AGENTS.md` holds notes from Next.js for AI coding tools, and `CLAUDE.md` tells Claude to read the product brief first.
 
 ## Secrets
 
